@@ -1,0 +1,20 @@
+{
+  "id": "./PDF-Toolbox.html",
+  "name": "PDF Toolbox — أدوات PDF",
+  "short_name": "PDF Tools",
+  "description": "دمج وتقسيم وفك حماية وضغط وتحويل ملفات PDF والصور مباشرة في المتصفح",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./PDF-Toolbox.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141F35",
+  "theme_color": "#141F35",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
