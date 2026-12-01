@@ -258,6 +258,35 @@ bdi{unicode-bidi:isolate}
   .mi-grid{grid-template-columns:repeat(3,1fr);gap:8px}
   .receipt-m{display:block}
 }
+
+/* ---------- TABLET PORTRAIT (iPad) ---------- */
+@media (min-width:600px) and (max-width:899px){
+  body{font-size:16px}
+  .brand{padding:16px 24px 12px}
+  .brand img{width:40px;height:40px}
+  .brand b{font-size:18px}
+  .ctl{top:calc(var(--st) + 18px);inset-inline-end:24px}
+  .rb{width:40px;height:40px}
+  .bnav{flex-wrap:wrap;overflow:visible;padding:0 24px 16px;gap:8px}
+  .nb{padding:8px 14px;font-size:14.5px}
+  .nb .i{width:18px;height:18px}
+  .sec-main,.sec-opts{max-width:720px;margin-inline:auto;padding-inline:32px}
+  .sec-main{padding-top:32px}
+  .sh h2{font-size:26px}.sd{font-size:15px}
+  .dz{padding:20px 22px}
+  .dz-b{display:inline-flex}
+  .dz-t b{white-space:nowrap}
+  .nm{font-size:15.5px}.mt{font-size:13.5px}
+  .stack{width:40px;height:52px;padding:7px 6px}
+  .thumb{width:44px;height:52px}
+  .fi{padding:12px;padding-inline-end:16px;gap:14px}
+  .pg{grid-template-columns:repeat(4,1fr);gap:14px}
+  .mi-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .sec-actions{padding-inline:max(32px,calc((100% - 720px)/2 + 32px));padding-top:14px}
+  .msum{font-size:14px}
+  .sub .btn2{width:auto;padding:0 18px}
+  .sub .btn2 span{display:inline}
+}
 </style>
 </head>
 <body>
