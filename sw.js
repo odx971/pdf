@@ -1,12 +1,19 @@
 // PDF Toolbox service worker — lets the app install on phones and open offline
-var CACHE = 'pdf-toolbox-v2';
+var CACHE = 'pdf-toolbox-v3';
 var SHELL = [
   './PDF-Toolbox.html',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './fonts/cairo-arabic-400.woff2',
+  './fonts/cairo-arabic-500.woff2',
+  './fonts/cairo-arabic-600.woff2',
+  './fonts/cairo-arabic-700.woff2',
+  './fonts/cairo-latin-400.woff2',
+  './fonts/cairo-latin-600.woff2',
+  './fonts/cairo-latin-700.woff2'
 ];
 
 self.addEventListener('install', function(e) {
