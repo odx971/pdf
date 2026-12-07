@@ -336,10 +336,20 @@ bdi{unicode-bidi:isolate}
 .namein{display:flex;align-items:center;gap:8px}
 .namein .pwinput{height:40px;font-size:14px;padding:0 12px}
 .namein .ext{color:var(--ink3);font-size:13.5px;direction:ltr;flex-shrink:0}
+
+/* ---------- paste + sorting ---------- */
+.pasterow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.pasterow small{color:var(--ink2);font-size:12.5px;line-height:1.45}
+.pasterow .btn2{flex-shrink:0}
+.fi,.pc,.mi-item{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fi.dragging,.pc.dragging,.mi-item.dragging{opacity:.3}
+.sort-ghost{position:fixed!important;z-index:2000;pointer-events:none;margin:0;opacity:.95;transform:scale(1.04) rotate(-1deg);box-shadow:var(--sh2)!important;transition:none}
+.pc{cursor:pointer}
+#pagesMerge .pc .pn{font-size:11px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-merge" viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="15" rx="2"/><path d="M15 7h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.6 15.4M14.5 14.5 20 20M8.6 8.6 12 12"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-pdf2img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-img2pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="1.5"/><path d="m20 17-3-3-6 6"/></symbol><symbol id="i-mergeimg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-checkall" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-rotl" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-merge" viewBox="0 0 24 24"><rect x="3" y="3" width="12" height="15" rx="2"/><path d="M15 7h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.6 15.4M14.5 14.5 20 20M8.6 8.6 12 12"/></symbol><symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol><symbol id="i-pdf2img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-img2pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="10" cy="13" r="1.5"/><path d="m20 17-3-3-6 6"/></symbol><symbol id="i-mergeimg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol><symbol id="i-checkall" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="i-rotl" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></symbol></svg>
 <div class="topbleed" aria-hidden="true"></div>
 <div class="splash" id="splash"><img src="icons/icon-192.png" alt=""><b>PDF Toolbox</b></div>
 <aside class="rail">
@@ -352,19 +362,22 @@ bdi{unicode-bidi:isolate}
 <main class="main">
 <section id="secMerge" class="sec on" aria-label="دمج PDF"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>دمج PDF</h2><p class="sd">رتّب الملفات بالسحب، ثم ادمجها في ملف واحد.</p></div>
-<label class="dz" id="dropMerge"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملفات PDF هنا</b><small>أو اختر من جهازك — تقدر تضيف أكثر من ملف</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملفات</span><input type="file" id="fileMerge" accept=".pdf,application/pdf" multiple aria-label="اسحب ملفات PDF هنا"></label>
+<label class="dz" id="dropMerge"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملفات PDF هنا</b><small>أو اختر من جهازك — تقدر تضيف أكثر من ملف</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملفات</span><input type="file" id="fileMerge" accept=".pdf,application/pdf" multiple aria-label="اسحب ملفات PDF هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div class="qh"><h3>ترتيب الدمج</h3><small id="qhMerge" class="num"></small></div>
 <div id="listMerge" class="fl"></div><p class="empty" id="emptyMerge">أضف ملفين أو أكثر، والترتيب هنا هو ترتيب الصفحات في الملف الناتج.</p>
+<div id="mergePagesWrap" class="hidden"><div class="qh"><h3>الصفحات</h3><small id="qhMergePages" class="num"></small></div>
+<p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>اضغط على الصفحة لإلغائها أو إرجاعها. دوّر أو قص أي صفحة من الأزرار، واسحب لتغيير الترتيب (في الجوال: اضغط مطوّل ثم اسحب).</span></p>
+<div id="pagesMerge" class="pg"></div></div>
 </div><aside class="sec-opts"><h3 class="oh">الملف الناتج</h3><div class="field"><label for="nameMerge">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameMerge" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extMerge">.pdf</span></div></div><div class="field"><label for="sizeMerge">حجم الصفحات</label><select class="selinput" id="sizeMerge"><option value="orig">كما هي</option><option value="a4">A4</option><option value="letter">Letter</option><option value="a5">A5</option></select></div><p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>مع A4 أو غيره، كل صفحة تتصغّر أو تتكبّر لتناسب المقاس وتتوسّط بدون قص.</span></p><div class="receipt" id="sumMerge"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumMerge"></div><button class="btn bp" id="btnMerge" disabled><svg class="i" aria-hidden="true"><use href="#i-merge"/></svg>دمج وتنزيل</button><div class="sub"><button class="btn2 off" id="shareMerge" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button><button class="btn2 danger" id="clearMerge" disabled title="مسح الكل"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>مسح الكل</span></button></div></div></section><section id="secSplit" class="sec" aria-label="تقسيم PDF"><div class="sec-scroll"><div class="sec-main">
-<div class="sh"><h2>تقسيم PDF</h2><p class="sd">اختر الصفحات اللي تبيها، ونطلعها لك في ملف جديد.</p></div>
-<label class="dz" id="dropSplit"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileSplit" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label>
+<div class="sh"><h2>تقسيم PDF</h2><p class="sd">اختر الصفحات، رتّبها بالسحب، ودوّرها أو قصّها — وتطلع في ملف جديد.</p></div>
+<label class="dz" id="dropSplit"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileSplit" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div id="pagesSplit" class="pg" style="margin-top:20px"></div>
 </div><aside class="sec-opts"><h3 class="oh">الملف الناتج</h3><div class="field"><label for="nameSplit">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameSplit" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extSplit">.pdf</span></div></div><div class="field"><label for="sizeSplit">حجم الصفحات</label><select class="selinput" id="sizeSplit"><option value="orig">كما هي</option><option value="a4">A4</option><option value="letter">Letter</option><option value="a5">A5</option></select></div><p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>مع A4 أو غيره، كل صفحة تتصغّر أو تتكبّر لتناسب المقاس وتتوسّط بدون قص.</span></p><h3 class="oh">الصفحات</h3><button class="btn2" id="btnSelectAll" disabled><svg class="i" aria-hidden="true"><use href="#i-checkall"/></svg><span id="lblSelectAll">إلغاء تحديد الكل</span></button>
-<p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>اضغط على أي صفحة لتحديدها أو إلغاء تحديدها.</span></p><div class="receipt" id="sumSplit"></div></aside></div>
+<p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>اضغط على الصفحة لتحديدها أو إلغائها. لتغيير الترتيب اسحبها (في الجوال: اضغط مطوّل ثم اسحب).</span></p><div class="receipt" id="sumSplit"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumSplit"></div><button class="btn bp" id="btnExtract" disabled><svg class="i" aria-hidden="true"><use href="#i-split"/></svg>استخراج وتنزيل</button><div class="sub"><button class="btn2 off" id="shareSplit" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button></div></div></section><section id="secUnlock" class="sec" aria-label="إزالة كلمة المرور"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>إزالة كلمة المرور</h2><p class="sd">افتح ملف PDF المحمي بكلمة مروره، واحفظ نسخة بدون حماية.</p></div>
-<label class="dz" id="dropUnlock"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="dz-t"><b>اسحب ملف PDF المحمي هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileUnlock" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF المحمي هنا"></label>
+<label class="dz" id="dropUnlock"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><span class="dz-t"><b>اسحب ملف PDF المحمي هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileUnlock" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF المحمي هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div id="infoUnlock" class="fi2 hidden">
 <div class="fc"><span class="stack"><i></i><i></i><i></i><b></b><i></i></span><div class="dt"><bdi class="nm" id="nameUnlock"></bdi><span class="st" id="statusUnlock"></span></div></div>
 <div class="field"><label for="passInput">كلمة المرور</label><div class="pig"><input type="password" class="pwinput" id="passInput" placeholder="أدخل كلمة المرور" autocomplete="off"><button class="bi" id="togglePass" title="إظهار / إخفاء"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div></div>
@@ -372,7 +385,7 @@ bdi{unicode-bidi:isolate}
 </div><aside class="sec-opts"><h3 class="oh">الملف الناتج</h3><div class="field"><label for="nameUnlock">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameUnlock" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extUnlock">.pdf</span></div></div><p class="note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span>فك التشفير يصير على جهازك، وكلمة المرور ما تنرسل لأي مكان.</span></p><div class="receipt" id="sumUnlock"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumUnlock"></div><button class="btn bp" id="btnUnlock" disabled><svg class="i" aria-hidden="true"><use href="#i-unlock"/></svg>إزالة الحماية وتنزيل</button><div class="sub"><button class="btn2 off" id="shareUnlock" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button></div></div></section><section id="secPdf2Img" class="sec" aria-label="PDF إلى صور"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>PDF إلى صور</h2><p class="sd">حوّل صفحات ملف PDF إلى صور PNG أو JPEG.</p></div>
-<label class="dz" id="dropPdf2Img"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="filePdf2Img" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label>
+<label class="dz" id="dropPdf2Img"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="filePdf2Img" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div id="settingsPdf2Img" class="hidden"><div class="selbar"><button class="btn2" id="btnSelAllPdf2Img">تحديد الكل</button><button class="btn2" id="btnDeselAllPdf2Img">إلغاء التحديد</button><span id="pdf2imgCount" class="count num"></span></div>
 <div id="previewPdf2Img" class="pg"></div></div>
 </div><aside class="sec-opts"><h3 class="oh">إعدادات الصور</h3><div class="field"><label for="namePdf2Img">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="namePdf2Img" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extPdf2Img">.png</span></div></div>
@@ -381,17 +394,17 @@ bdi{unicode-bidi:isolate}
 <div class="receipt" id="sumPdf2Img"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumPdf2Img"></div><button class="btn bp" id="btnPdf2Img" disabled><svg class="i" aria-hidden="true"><use href="#i-pdf2img"/></svg>تحويل وتنزيل</button><div class="sub"><button class="btn2 off" id="sharePdf2Img" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button><button class="btn2 danger" id="clearPdf2Img" disabled title="مسح الكل"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>مسح الكل</span></button></div></div></section><section id="secImg2Pdf" class="sec" aria-label="صور إلى PDF"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>صور إلى PDF</h2><p class="sd">كل صورة تصير صفحة، والترتيب بالسحب.</p></div>
-<label class="dz" id="dropImg2Pdf"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><span class="dz-t"><b>اسحب الصور هنا</b><small>صور من الجوال أو الكمبيوتر — تقدر تختار أكثر من صورة</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار صور</span><input type="file" id="fileImg2Pdf" accept="image/*" multiple aria-label="اسحب الصور هنا"></label>
+<label class="dz" id="dropImg2Pdf"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><span class="dz-t"><b>اسحب الصور هنا</b><small>صور من الجوال أو الكمبيوتر — تقدر تختار أكثر من صورة</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار صور</span><input type="file" id="fileImg2Pdf" accept="image/*" multiple aria-label="اسحب الصور هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div class="qh"><h3>ترتيب الصفحات</h3><small id="qhImg2Pdf" class="num"></small></div>
 <div id="listImg2Pdf" class="fl"></div><p class="empty" id="emptyImg2Pdf">ما أضفت صور بعد.</p>
 </div><aside class="sec-opts"><h3 class="oh">الملف الناتج</h3><div class="field"><label for="nameImg2Pdf">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameImg2Pdf" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extImg2Pdf">.pdf</span></div></div>
 <div class="field"><label for="sizeImg2Pdf">حجم الصفحات</label><select class="selinput" id="sizeImg2Pdf"><option value="a4">A4</option><option value="letter">Letter</option><option value="a5">A5</option><option value="fit">حسب حجم الصورة</option></select></div>
 <div id="paperOptsImg2Pdf" class="mi-cfg"><div class="field"><label for="orientImg2Pdf">اتجاه الصفحة</label><select class="selinput" id="orientImg2Pdf"><option value="auto">تلقائي حسب الصورة</option><option value="portrait">طولي</option><option value="landscape">عرضي</option></select></div>
 <div class="field"><label for="marginImg2Pdf">الهوامش</label><select class="selinput" id="marginImg2Pdf"><option value="0">بدون</option><option value="18" selected>صغيرة</option><option value="36">عادية</option></select></div></div>
-<div class="receipt" id="sumImg2Pdf"></div></aside></div>
+<div class="field"><label for="enhImg2Pdf">تحسين الصور</label><select class="selinput" id="enhImg2Pdf"><option value="none">بدون</option><option value="doc">مستند — خلفية بيضاء ونص أوضح</option><option value="bw">أبيض وأسود</option></select></div><p class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>"مستند" يناسب صور الأوراق والفواتير الملتقطة بالجوال: يبيّض الخلفية ويوضّح الكتابة.</span></p><div class="receipt" id="sumImg2Pdf"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumImg2Pdf"></div><button class="btn bp" id="btnImg2Pdf" disabled><svg class="i" aria-hidden="true"><use href="#i-img2pdf"/></svg>إنشاء PDF وتنزيل</button><div class="sub"><button class="btn2 off" id="shareImg2Pdf" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button><button class="btn2 danger" id="clearImg2Pdf" disabled title="مسح الكل"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>مسح الكل</span></button></div></div></section><section id="secMergeImg" class="sec" aria-label="دمج الصور"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>دمج الصور</h2><p class="sd">اجمع عدة صور في صورة واحدة — عمودي أو أفقي أو شبكة.</p></div>
-<label class="dz" id="dropMergeImg"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><span class="dz-t"><b>اسحب الصور هنا</b><small>أو اختر صور من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار صور</span><input type="file" id="fileMergeImg" accept="image/*" multiple aria-label="اسحب الصور هنا"></label>
+<label class="dz" id="dropMergeImg"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><span class="dz-t"><b>اسحب الصور هنا</b><small>أو اختر صور من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار صور</span><input type="file" id="fileMergeImg" accept="image/*" multiple aria-label="اسحب الصور هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div class="qh"><h3>الصور</h3><small id="qhMergeImg" class="num"></small></div>
 <div id="miGrid" class="mi-grid"></div><p class="empty" id="emptyMergeImg">ما أضفت صور بعد.</p>
 </div><aside class="sec-opts"><h3 class="oh">إعدادات الدمج</h3><div class="field"><label for="nameMergeImg">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameMergeImg" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extMergeImg">.png</span></div></div><div class="mi-cfg" id="miCfg">
@@ -401,7 +414,7 @@ bdi{unicode-bidi:isolate}
 </div><div class="receipt" id="sumMergeImg"></div></aside></div>
 <div class="sec-actions"><div class="msum" id="msumMergeImg"></div><button class="btn bp" id="btnMergeImg" disabled><svg class="i" aria-hidden="true"><use href="#i-mergeimg"/></svg>دمج وتنزيل</button><div class="sub"><button class="btn2 off" id="shareMergeImg" title="مشاركة آخر نتيجة"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span>مشاركة</span></button><button class="btn2 danger" id="clearMergeImg" disabled title="مسح الكل"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>مسح الكل</span></button></div></div></section><section id="secCompress" class="sec" aria-label="ضغط PDF"><div class="sec-scroll"><div class="sec-main">
 <div class="sh"><h2>ضغط PDF</h2><p class="sd">قلّل حجم الملف عشان يسهل إرساله.</p></div>
-<label class="dz" id="dropCompress"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileCompress" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label>
+<label class="dz" id="dropCompress"><span class="di"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg></span><span class="dz-t"><b>اسحب ملف PDF هنا</b><small>أو اختر ملف من جهازك</small></span><span class="btn2 dz-b"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>اختيار ملف</span><input type="file" id="fileCompress" accept=".pdf,application/pdf" aria-label="اسحب ملف PDF هنا"></label><div class="pasterow"><button class="btn2" type="button" data-paste><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg><span>لصق</span></button><small>انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.</small></div>
 <div id="infoCompress" class="fi2 hidden"><div class="fc"><span class="stack"><i></i><i></i><i></i><b></b><i></i></span><div class="dt"><bdi class="nm" id="nameCompress"></bdi><span class="mt num" id="statusCompress"></span></div></div></div>
 </div><aside class="sec-opts"><h3 class="oh">الملف الناتج</h3><div class="field"><label for="nameCompress">اسم الملف</label><div class="namein"><input type="text" class="pwinput" id="nameCompress" dir="auto" autocomplete="off" spellcheck="false" enterkeyhint="done"><span class="ext" id="extCompress">.pdf</span></div></div><h3 class="oh">مستوى الضغط</h3>
 <div class="field"><label for="qualCompress">الجودة</label><select class="selinput" id="qualCompress"><option value="high">عالية — ضغط خفيف</option><option value="medium" selected>متوسطة — متوازن</option><option value="low">منخفضة — أقصى ضغط</option></select></div>
@@ -424,7 +437,7 @@ bdi{unicode-bidi:isolate}
 function ic(n){return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var LANG = localStorage.getItem('lang') || 'en';
-var EN = {"JPEG — أصغر حجماً": "JPEG — smaller files", "PDF إلى صور": "PDF to Images", "PNG أو JPEG — تقدر تختار أكثر من صورة": "PNG or JPEG — you can pick several", "PNG — أوضح": "PNG — sharper", "أبيض": "White", "أدخل كلمة المرور": "Enter password", "أدوات PDF": "PDF tools", "أسود": "Black", "أضف ملفين أو أكثر، والترتيب هنا هو ترتيب الصفحات في الملف الناتج.": "Add two or more files. The order here is the page order of the result.", "أفقي": "Horizontal", "أو اختر صور من جهازك": "or choose images from your device", "أو اختر ملف من جهازك": "or choose a file from your device", "أو اختر من جهازك — تقدر تضيف أكثر من ملف": "or choose from your device — you can add several", "إزالة الحماية وتنزيل": "Unlock & download", "إزالة كلمة المرور": "Remove Password", "إظهار / إخفاء": "Show / hide", "إعدادات الدمج": "Merge settings", "إعدادات الصور": "Image settings", "إلغاء التحديد": "Deselect all", "إلغاء تحديد الكل": "Deselect all", "إنشاء PDF وتنزيل": "Create PDF & download", "اجمع عدة صور في صورة واحدة — عمودي أو أفقي أو شبكة.": "Combine several images into one — vertical, horizontal or grid.", "اختر الصفحات اللي تبيها، ونطلعها لك في ملف جديد.": "Pick the pages you want and get them as a new file.", "اختيار صور": "Choose images", "اختيار ملف": "Choose file", "اختيار ملفات": "Choose files", "استخراج وتنزيل": "Extract & download", "اسحب الصور هنا": "Drop images here", "اسحب ملف PDF المحمي هنا": "Drop the protected PDF here", "اسحب ملف PDF هنا": "Drop a PDF here", "اسحب ملفات PDF هنا": "Drop PDF files here", "اضغط على أي صفحة لتحديدها أو إلغاء تحديدها.": "Tap any page to select or deselect it.", "افتح ملف PDF المحمي بكلمة مروره، واحفظ نسخة بدون حماية.": "Open a protected PDF with its password and save an unprotected copy.", "الأدوات": "Tools", "الترتيب": "Layout", "الجودة": "Quality", "الخلفية": "Background", "الصفحات": "Pages", "الصور": "Images", "الصيغة": "Format", "المسافة بين الصور": "Gap between images", "الملف الناتج": "Output", "الوضع الفاتح / الداكن": "Light / dark mode", "بدون": "None", "تحديد الكل": "Select all", "تحويل": "Convert", "تحويل وتنزيل": "Convert & download", "ترتيب الدمج": "Merge order", "ترتيب الصفحات": "Page order", "تقسيم PDF": "Split PDF", "جارٍ المعالجة...": "Processing...", "حوّل صفحات ملف PDF إلى صور PNG أو JPEG.": "Turn PDF pages into PNG or JPEG images.", "دمج PDF": "Merge PDF", "دمج الصور": "Merge Images", "دمج وتنزيل": "Merge & download", "رتّب الملفات بالسحب، ثم ادمجها في ملف واحد.": "Drag to reorder, then merge into one file.", "شبكة": "Grid", "شفافة": "Transparent", "صور": "Images", "صور إلى PDF": "Images to PDF", "ضغط PDF": "Compress PDF", "ضغط وتنزيل": "Compress & download", "عالية": "High", "عالية — ضغط خفيف": "High — light compression", "عمودي": "Vertical", "فك التشفير يصير على جهازك، وكلمة المرور ما تنرسل لأي مكان.": "Decryption runs on your device. Your password is never sent anywhere.", "قلّل حجم الملف عشان يسهل إرساله.": "Shrink the file so it is easier to send.", "كل صورة تصير صفحة، والترتيب بالسحب.": "Each image becomes a page. Drag to reorder.", "كلمة المرور": "Password", "ما أضفت صور بعد.": "No images added yet.", "متوسطة": "Medium", "متوسطة — متوازن": "Medium — balanced", "مستوى الضغط": "Compression", "مسح الكل": "Clear all", "مسح كل البيانات": "Clear all data", "مشاركة": "Share", "مشاركة آخر نتيجة": "Share last result", "ملفاتك لا تغادر جهازك": "Your files never leave your device", "منخفضة": "Low", "منخفضة — أقصى ضغط": "Low — maximum compression", "ينفع أكثر مع الملفات الممسوحة ضوئياً أو المليئة بالصور. الصفحات تتحول لصور، فالنص ما يصير قابل للنسخ.": "Works best on scanned or image-heavy PDFs. Pages become images, so text will no longer be selectable.", " صفحات": " pages", " صفحة": " pages", " صفحة!": " pages!", " صورة!": " images!", " محددة": " selected", " من ": " of ", " — اضغط لاختيار ملف آخر": " — tap to choose another file", "\" title=\"إزالة\">": "\" title=\"Remove\">", "\"><span class=\"draghandle\" title=\"اسحب للترتيب\">": "\"><span class=\"draghandle\" title=\"Drag to reorder\">", "<div class=\"rr tot\"><span>الناتج</span><b>": "<div class=\"rr tot\"><span>Result</span><b>", "PDF من ": "PDF of ", "إزالة": "Remove", "اختر ملف PDF": "Choose a PDF file", "اختر ملف PDF أولاً": "Choose a PDF first", "اختر ملفات PDF": "Choose PDF files", "اختر ملفات صور": "Choose image files", "اسحبه هنا أو اضغط للاختيار": "Drop it here or tap to choose", "الحالة": "Status", "الحجم الإجمالي": "Total size", "الحجم الحالي": "Current size", "المحددة": "Selected", "الملفات": "Files", "تبي ملف آخر؟": "Another file?", "تعذّر تحميل محرك فك التشفير": "Could not load the decryption engine", "تعذّرت إزالة كلمة المرور: ": "Could not remove the password: ", "تعذّرت قراءة الملف": "Could not read the file", "تم إنشاء PDF!": "PDF created!", "تم استخراج ": "Extracted ", "تم التنزيل (المشاركة غير مدعومة)": "Downloaded (sharing not supported here)", "تم الضغط: ": "Compressed: ", "تم حفظ ": "Saved ", "تم دمج الصور!": "Images merged!", "تم دمج الملفات!": "PDFs merged!", "تم مسح جميع البيانات": "All data cleared", "تمت إزالة كلمة المرور!": "Password removed!", "جارٍ إزالة كلمة المرور...": "Removing password...", "جارٍ إنشاء PDF...": "Creating PDF...", "جارٍ الاستخراج...": "Extracting...", "جارٍ التحويل...": "Converting...", "جارٍ الضغط...": "Compressing...", "جارٍ العد...": "Counting...", "جارٍ تحميل الملف...": "Loading file...", "جارٍ دمج الصور...": "Merging images...", "جارٍ دمج الملفات...": "Merging PDFs...", "حدد صفحة واحدة على الأقل": "Select at least one page", "خطأ: ": "Error: ", "صفحات": "pages", "صفحات الملف": "Pages in file", "صفحة": "pages", "صفحة واحدة": "1 page", "صورة": "images", "صورة PNG واحدة": "One PNG image", "صورة واحدة": "1 image", "غير محمي": "Not protected", "كلمة المرور غير صحيحة": "Wrong password", "لا يوجد ملف للمشاركة بعد": "Nothing to share yet", "ما أضفت صور بعد": "No images added yet", "ما أضفت ملفات بعد": "No files added yet", "ما اخترت ملف بعد": "No file chosen yet", "محمي أو تالف": "protected or damaged", "محمي بكلمة مرور": "Password protected", "مسح جميع البيانات؟": "Clear all data?", "ملف": "files", "ملف PDF غير صالح: ": "Not a readable PDF: ", "ملف PDF واحد": "One PDF file", "ملف آخر": "Another file", "ملف من ": "File of ", "ملف واحد": "1 file", "ملفات": "files", "نسخة أصغر": "Smaller copy", "نسخة بدون كلمة مرور": "Unprotected copy", "هذا الملف نصّي في الغالب ولا يمكن تقليل حجمه أكثر": "This PDF is mostly text — it can't be made smaller", "اسم الملف": "File name", "حجم الصفحات": "Page size", "كما هي": "As is", "مع A4 أو غيره، كل صفحة تتصغّر أو تتكبّر لتناسب المقاس وتتوسّط بدون قص.": "With A4 or another size, each page is scaled to fit and centred — nothing is cropped.", "إذا حددت أكثر من صفحة، تنزل الصور كلها في ملف ZIP واحد.": "Several pages download together as one ZIP file.", "حسب حجم الصورة": "Same as image", "اتجاه الصفحة": "Orientation", "تلقائي حسب الصورة": "Auto (follow image)", "طولي": "Portrait", "عرضي": "Landscape", "الهوامش": "Margins", "صغيرة": "Small", "عادية": "Normal", "صور من الجوال أو الكمبيوتر — تقدر تختار أكثر من صورة": "Photos from your phone or computer — you can pick several", "تعذّرت قراءة الصورة: ": "Could not read image: ", "تدوير": "Rotate", "قص وتدوير": "Crop & rotate", "تعديل الصفحة": "Edit page", "تعديل الصورة": "Edit image", "إلغاء": "Cancel", "تطبيق": "Apply", "تدوير لليسار": "Rotate left", "تدوير لليمين": "Rotate right", "إعادة ضبط": "Reset", "اسحب الزوايا لتحديد منطقة القص.": "Drag the corners to set the crop."};
+var EN = {"JPEG — أصغر حجماً": "JPEG — smaller files", "PDF إلى صور": "PDF to Images", "PNG أو JPEG — تقدر تختار أكثر من صورة": "PNG or JPEG — you can pick several", "PNG — أوضح": "PNG — sharper", "أبيض": "White", "أدخل كلمة المرور": "Enter password", "أدوات PDF": "PDF tools", "أسود": "Black", "أضف ملفين أو أكثر، والترتيب هنا هو ترتيب الصفحات في الملف الناتج.": "Add two or more files. The order here is the page order of the result.", "أفقي": "Horizontal", "أو اختر صور من جهازك": "or choose images from your device", "أو اختر ملف من جهازك": "or choose a file from your device", "أو اختر من جهازك — تقدر تضيف أكثر من ملف": "or choose from your device — you can add several", "إزالة الحماية وتنزيل": "Unlock & download", "إزالة كلمة المرور": "Remove Password", "إظهار / إخفاء": "Show / hide", "إعدادات الدمج": "Merge settings", "إعدادات الصور": "Image settings", "إلغاء التحديد": "Deselect all", "إلغاء تحديد الكل": "Deselect all", "إنشاء PDF وتنزيل": "Create PDF & download", "اجمع عدة صور في صورة واحدة — عمودي أو أفقي أو شبكة.": "Combine several images into one — vertical, horizontal or grid.", "اختر الصفحات اللي تبيها، ونطلعها لك في ملف جديد.": "Pick the pages you want and get them as a new file.", "اختيار صور": "Choose images", "اختيار ملف": "Choose file", "اختيار ملفات": "Choose files", "استخراج وتنزيل": "Extract & download", "اسحب الصور هنا": "Drop images here", "اسحب ملف PDF المحمي هنا": "Drop the protected PDF here", "اسحب ملف PDF هنا": "Drop a PDF here", "اسحب ملفات PDF هنا": "Drop PDF files here", "اضغط على أي صفحة لتحديدها أو إلغاء تحديدها.": "Tap any page to select or deselect it.", "افتح ملف PDF المحمي بكلمة مروره، واحفظ نسخة بدون حماية.": "Open a protected PDF with its password and save an unprotected copy.", "الأدوات": "Tools", "الترتيب": "Layout", "الجودة": "Quality", "الخلفية": "Background", "الصفحات": "Pages", "الصور": "Images", "الصيغة": "Format", "المسافة بين الصور": "Gap between images", "الملف الناتج": "Output", "الوضع الفاتح / الداكن": "Light / dark mode", "بدون": "None", "تحديد الكل": "Select all", "تحويل": "Convert", "تحويل وتنزيل": "Convert & download", "ترتيب الدمج": "Merge order", "ترتيب الصفحات": "Page order", "تقسيم PDF": "Split PDF", "جارٍ المعالجة...": "Processing...", "حوّل صفحات ملف PDF إلى صور PNG أو JPEG.": "Turn PDF pages into PNG or JPEG images.", "دمج PDF": "Merge PDF", "دمج الصور": "Merge Images", "دمج وتنزيل": "Merge & download", "رتّب الملفات بالسحب، ثم ادمجها في ملف واحد.": "Drag to reorder, then merge into one file.", "شبكة": "Grid", "شفافة": "Transparent", "صور": "Images", "صور إلى PDF": "Images to PDF", "ضغط PDF": "Compress PDF", "ضغط وتنزيل": "Compress & download", "عالية": "High", "عالية — ضغط خفيف": "High — light compression", "عمودي": "Vertical", "فك التشفير يصير على جهازك، وكلمة المرور ما تنرسل لأي مكان.": "Decryption runs on your device. Your password is never sent anywhere.", "قلّل حجم الملف عشان يسهل إرساله.": "Shrink the file so it is easier to send.", "كل صورة تصير صفحة، والترتيب بالسحب.": "Each image becomes a page. Drag to reorder.", "كلمة المرور": "Password", "ما أضفت صور بعد.": "No images added yet.", "متوسطة": "Medium", "متوسطة — متوازن": "Medium — balanced", "مستوى الضغط": "Compression", "مسح الكل": "Clear all", "مسح كل البيانات": "Clear all data", "مشاركة": "Share", "مشاركة آخر نتيجة": "Share last result", "ملفاتك لا تغادر جهازك": "Your files never leave your device", "منخفضة": "Low", "منخفضة — أقصى ضغط": "Low — maximum compression", "ينفع أكثر مع الملفات الممسوحة ضوئياً أو المليئة بالصور. الصفحات تتحول لصور، فالنص ما يصير قابل للنسخ.": "Works best on scanned or image-heavy PDFs. Pages become images, so text will no longer be selectable.", " صفحات": " pages", " صفحة": " pages", " صفحة!": " pages!", " صورة!": " images!", " محددة": " selected", " من ": " of ", " — اضغط لاختيار ملف آخر": " — tap to choose another file", "\" title=\"إزالة\">": "\" title=\"Remove\">", "\"><span class=\"draghandle\" title=\"اسحب للترتيب\">": "\"><span class=\"draghandle\" title=\"Drag to reorder\">", "<div class=\"rr tot\"><span>الناتج</span><b>": "<div class=\"rr tot\"><span>Result</span><b>", "PDF من ": "PDF of ", "إزالة": "Remove", "اختر ملف PDF": "Choose a PDF file", "اختر ملف PDF أولاً": "Choose a PDF first", "اختر ملفات PDF": "Choose PDF files", "اختر ملفات صور": "Choose image files", "اسحبه هنا أو اضغط للاختيار": "Drop it here or tap to choose", "الحالة": "Status", "الحجم الإجمالي": "Total size", "الحجم الحالي": "Current size", "المحددة": "Selected", "الملفات": "Files", "تبي ملف آخر؟": "Another file?", "تعذّر تحميل محرك فك التشفير": "Could not load the decryption engine", "تعذّرت إزالة كلمة المرور: ": "Could not remove the password: ", "تعذّرت قراءة الملف": "Could not read the file", "تم إنشاء PDF!": "PDF created!", "تم استخراج ": "Extracted ", "تم التنزيل (المشاركة غير مدعومة)": "Downloaded (sharing not supported here)", "تم الضغط: ": "Compressed: ", "تم حفظ ": "Saved ", "تم دمج الصور!": "Images merged!", "تم دمج الملفات!": "PDFs merged!", "تم مسح جميع البيانات": "All data cleared", "تمت إزالة كلمة المرور!": "Password removed!", "جارٍ إزالة كلمة المرور...": "Removing password...", "جارٍ إنشاء PDF...": "Creating PDF...", "جارٍ الاستخراج...": "Extracting...", "جارٍ التحويل...": "Converting...", "جارٍ الضغط...": "Compressing...", "جارٍ العد...": "Counting...", "جارٍ تحميل الملف...": "Loading file...", "جارٍ دمج الصور...": "Merging images...", "جارٍ دمج الملفات...": "Merging PDFs...", "حدد صفحة واحدة على الأقل": "Select at least one page", "خطأ: ": "Error: ", "صفحات": "pages", "صفحات الملف": "Pages in file", "صفحة": "pages", "صفحة واحدة": "1 page", "صورة": "images", "صورة PNG واحدة": "One PNG image", "صورة واحدة": "1 image", "غير محمي": "Not protected", "كلمة المرور غير صحيحة": "Wrong password", "لا يوجد ملف للمشاركة بعد": "Nothing to share yet", "ما أضفت صور بعد": "No images added yet", "ما أضفت ملفات بعد": "No files added yet", "ما اخترت ملف بعد": "No file chosen yet", "محمي أو تالف": "protected or damaged", "محمي بكلمة مرور": "Password protected", "مسح جميع البيانات؟": "Clear all data?", "ملف": "files", "ملف PDF غير صالح: ": "Not a readable PDF: ", "ملف PDF واحد": "One PDF file", "ملف آخر": "Another file", "ملف من ": "File of ", "ملف واحد": "1 file", "ملفات": "files", "نسخة أصغر": "Smaller copy", "نسخة بدون كلمة مرور": "Unprotected copy", "هذا الملف نصّي في الغالب ولا يمكن تقليل حجمه أكثر": "This PDF is mostly text — it can't be made smaller", "اسم الملف": "File name", "حجم الصفحات": "Page size", "كما هي": "As is", "مع A4 أو غيره، كل صفحة تتصغّر أو تتكبّر لتناسب المقاس وتتوسّط بدون قص.": "With A4 or another size, each page is scaled to fit and centred — nothing is cropped.", "إذا حددت أكثر من صفحة، تنزل الصور كلها في ملف ZIP واحد.": "Several pages download together as one ZIP file.", "حسب حجم الصورة": "Same as image", "اتجاه الصفحة": "Orientation", "تلقائي حسب الصورة": "Auto (follow image)", "طولي": "Portrait", "عرضي": "Landscape", "الهوامش": "Margins", "صغيرة": "Small", "عادية": "Normal", "صور من الجوال أو الكمبيوتر — تقدر تختار أكثر من صورة": "Photos from your phone or computer — you can pick several", "تعذّرت قراءة الصورة: ": "Could not read image: ", "تدوير": "Rotate", "قص وتدوير": "Crop & rotate", "تعديل الصفحة": "Edit page", "تعديل الصورة": "Edit image", "إلغاء": "Cancel", "تطبيق": "Apply", "تدوير لليسار": "Rotate left", "تدوير لليمين": "Rotate right", "إعادة ضبط": "Reset", "اسحب الزوايا لتحديد منطقة القص.": "Drag the corners to set the crop.", "لصق": "Paste", "انسخ صورة أو ملف (من الواتساب مثلاً) واضغط لصق — أو Ctrl+V في الكمبيوتر.": "Copy an image or file (from WhatsApp, for example) and tap Paste — or press Ctrl+V on a computer.", "اضغط على الصفحة لإلغائها أو إرجاعها. دوّر أو قص أي صفحة من الأزرار، واسحب لتغيير الترتيب (في الجوال: اضغط مطوّل ثم اسحب).": "Tap a page to drop it or bring it back. Rotate or crop any page with its buttons, and drag to reorder (on a phone: press and hold, then drag).", "اختر الصفحات، رتّبها بالسحب، ودوّرها أو قصّها — وتطلع في ملف جديد.": "Pick pages, drag to reorder, rotate or crop them — and get a new file.", "اضغط على الصفحة لتحديدها أو إلغائها. لتغيير الترتيب اسحبها (في الجوال: اضغط مطوّل ثم اسحب).": "Tap a page to select or deselect it. Drag to reorder (on a phone: press and hold, then drag).", "تحسين الصور": "Enhance photos", "مستند — خلفية بيضاء ونص أوضح": "Document — white background, sharper text", "أبيض وأسود": "Black & white", "\"مستند\" يناسب صور الأوراق والفواتير الملتقطة بالجوال: يبيّض الخلفية ويوضّح الكتابة.": "\"Document\" suits phone photos of papers and invoices: it whitens the background and sharpens the writing.", "ما لقيت صورة أو ملف في الحافظة": "No image or file found on the clipboard", "هذي الأداة تقبل ملفات PDF فقط": "This tool only accepts PDF files", "هذي الأداة تقبل الصور فقط": "This tool only accepts images", "تم لصق ": "Pasted ", "المتصفح ما يسمح بالقراءة من الحافظة — استخدم Ctrl+V": "This browser can't read the clipboard — use Ctrl+V", "لازم تسمح باللصق — اضغط \"لصق\" لما تطلع لك": "Allow pasting — tap \"Paste\" when it appears"};
 function L(s) { return LANG === 'en' && Object.prototype.hasOwnProperty.call(EN, s) ? EN[s] : s; }
 var I18N_NODES = [], I18N_ATTRS = [];
 function collectI18n() {
@@ -636,7 +649,9 @@ async function fitToPaper(bytes, sizeKey) {
 }
 async function imageForPdf(item, pdf) {
   var png = item.file.type === 'image/png';
-  var cv = await editedImage(item, 3000, png ? null : '#ffffff');
+  var enh = document.getElementById('enhImg2Pdf').value;
+  var cv = enhanceCanvas(await editedImage(item, 3000, (png && enh === 'none') ? null : '#ffffff'), enh);
+  if (enh !== 'none') png = false;
   var blob = await new Promise(function(r) { cv.toBlob(r, png ? 'image/png' : 'image/jpeg', 0.92); });
   var bytes = new Uint8Array(await blob.arrayBuffer());
   return { img: png ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes), w: cv.width, h: cv.height };
@@ -775,18 +790,19 @@ function setupEditor() {
   wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
 
   // page grids (split + pdf->images)
-  [['pagesSplit', function() { return splitPages; }, getSplitJs], ['previewPdf2Img', function() { return pdf2imgPages; }, getPdf2ImgJs]].forEach(function(cfg) {
+  [['pagesSplit', function() { return splitPages; }, getSplitJs], ['previewPdf2Img', function() { return pdf2imgPages; }, getPdf2ImgJs], ['pagesMerge', function() { return mergePages; }, null]].forEach(function(cfg) {
     document.getElementById(cfg[0]).addEventListener('click', async function(e) {
       var b = e.target.closest('.pt'); if (!b) return;
       e.stopPropagation();
       var i = parseInt(b.getAttribute('data-i')), page = cfg[1]()[i], card = b.closest('.pc');
+      var getDoc = page.f ? function() { return mergeJs(page.f); } : cfg[2];
       page.edit = page.edit || { rot: 0, crop: null };
       if (b.getAttribute('data-act') === 'rot') { page.edit.rot = (page.edit.rot + 90) % 360; pageCardEdited(card, page); return; }
       showLoading(L('جارٍ تحميل الملف...'));
       try {
-        var src = await pageSource(cfg[2], i);
+        var src = await pageSource(getDoc, page.index);
         hideLoading();
-        openEditor(src, page.edit, L(L('تعديل الصفحة')) + ' ' + (i + 1), function(ed) { page.edit = ed; pageCardEdited(card, page); });
+        openEditor(src, page.edit, L(L('تعديل الصفحة')) + ' ' + (page.index + 1), function(ed) { page.edit = ed; pageCardEdited(card, page); });
       } catch (err) { hideLoading(); showToast(L('خطأ: ') + err.message, 'error'); }
     });
   });
@@ -807,6 +823,252 @@ function setupEditor() {
   });
 }
 document.addEventListener('DOMContentLoaded', setupEditor);
+
+
+/* ---------- touch-friendly sorting ---------- */
+function makeSortable(container, itemSel, onDone) {
+  var st = null;
+  function items() { return Array.prototype.slice.call(container.querySelectorAll(itemSel)); }
+  function begin() {
+    if (!st || st.active) return;
+    st.active = true;
+    var r = st.item.getBoundingClientRect();
+    st.dx = st.x - r.left; st.dy = st.y - r.top;
+    st.ghost = st.item.cloneNode(true);
+    st.ghost.className += ' sort-ghost';
+    st.ghost.style.width = r.width + 'px'; st.ghost.style.height = r.height + 'px';
+    st.ghost.style.left = r.left + 'px'; st.ghost.style.top = r.top + 'px';
+    document.body.appendChild(st.ghost);
+    st.item.classList.add('dragging');
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  }
+  function finish(commit) {
+    if (!st) return;
+    clearTimeout(st.timer);
+    if (st.active) {
+      st.ghost.remove(); st.item.classList.remove('dragging');
+      container._sup = true; setTimeout(function() { container._sup = false; }, 60);
+      if (commit) {
+        var order = items().map(function(el) { return parseInt(el.getAttribute('data-index')); });
+        var changed = order.some(function(v, i) { return v !== i; });
+        if (changed) onDone(order);
+      }
+    }
+    st = null;
+  }
+  container.addEventListener('pointerdown', function(e) {
+    if (e.button > 0 || st) return;
+    if (e.target.closest('button,input,select,a,.pt')) return;
+    var item = e.target.closest(itemSel);
+    if (!item || !container.contains(item)) return;
+    st = { item: item, x: e.clientX, y: e.clientY, active: false, touch: e.pointerType !== 'mouse' };
+    if (st.touch) st.timer = setTimeout(begin, 320);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!st) return;
+    var dist = Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y);
+    if (!st.active) {
+      if (st.touch) { if (dist > 10) { clearTimeout(st.timer); st = null; } return; }
+      if (dist < 6) return;
+      begin();
+    }
+    st.ghost.style.left = (e.clientX - st.dx) + 'px'; st.ghost.style.top = (e.clientY - st.dy) + 'px';
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var over = el && el.closest(itemSel);
+    if (!over || over === st.item || !container.contains(over)) return;
+    var list = items(), a = list.indexOf(st.item), b = list.indexOf(over);
+    container.insertBefore(st.item, a < b ? over.nextSibling : over);
+  });
+  window.addEventListener('pointerup', function() { finish(true); });
+  window.addEventListener('pointercancel', function() { finish(false); });
+  container.addEventListener('touchmove', function(e) { if (st && st.active) e.preventDefault(); }, { passive: false });
+  container.addEventListener('contextmenu', function(e) { if (st) e.preventDefault(); });
+  container.addEventListener('click', function(e) { if (container._sup) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+function renumberCards(container) {
+  var cards = container.querySelectorAll('.pc');
+  for (var i = 0; i < cards.length; i++) {
+    cards[i].setAttribute('data-index', i);
+    var b = cards[i].querySelectorAll('.pt');
+    for (var k = 0; k < b.length; k++) b[k].setAttribute('data-i', i);
+  }
+}
+
+/* ---------- merge: every page of every file ---------- */
+var mergePages = [], mergeUid = 0, mergeRenderToken = 0;
+function mergeJs(f) { if (!f.js) f.js = f.file.arrayBuffer().then(function(b) { return pdfjsLib.getDocument({ data: b }).promise; }); return f.js; }
+function rebuildMergePages() {
+  var old = {}, list = [];
+  mergePages.forEach(function(p) { old[p.f.uid + ':' + p.index] = p; });
+  mergeFiles.forEach(function(f, fi) {
+    if (!f.uid) f.uid = ++mergeUid;
+    if (typeof f.pages !== 'number') return;
+    for (var i = 0; i < f.pages; i++) {
+      var k = f.uid + ':' + i;
+      list.push(old[k] || { f: f, index: i, selected: true, edit: null, thumbSrc: null });
+    }
+  });
+  mergePages = list;
+  renderMergePages();
+}
+async function renderMergePages() {
+  var wrap = document.getElementById('mergePagesWrap'), grid = document.getElementById('pagesMerge');
+  wrap.classList.toggle('hidden', !mergePages.length);
+  var token = ++mergeRenderToken;
+  grid.innerHTML = '';
+  for (var i = 0; i < mergePages.length; i++) {
+    var p = mergePages[i], fi = mergeFiles.indexOf(p.f);
+    var card = document.createElement('div');
+    card.className = 'pc' + (p.selected ? ' selected' : '') + (isEdited(p.edit) ? ' edited' : '');
+    card.setAttribute('data-index', i);
+    card.innerHTML = '<div class="ck">' + ic('check') + '</div><div class="pc-tools">' + toolBtns(i) + '</div><span class="pn num">' + (fi + 1) + '·' + (p.index + 1) + '</span>';
+    var cv = document.createElement('canvas'); cv.width = 120; cv.height = 160;
+    card.insertBefore(cv, card.firstChild);
+    card._page = p;
+    grid.appendChild(card);
+  }
+  updateMergePagesInfo();
+  for (var j = 0; j < mergePages.length; j++) {
+    if (token !== mergeRenderToken) return;
+    var pg = mergePages[j];
+    try {
+      if (!pg.thumbSrc) {
+        var doc = await mergeJs(pg.f), page = await doc.getPage(pg.index + 1);
+        var vp = page.getViewport({ scale: 1 }); vp = page.getViewport({ scale: 220 / Math.max(vp.width, vp.height) });
+        var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+        var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: cx, viewport: vp }).promise;
+        pg.thumbSrc = c;
+      }
+      if (token !== mergeRenderToken) return;
+      var cardEl = grid.children[j];
+      if (cardEl) cardEl.replaceChild(applyEdit(pg.thumbSrc, pg.edit, 400, '#ffffff'), cardEl.querySelector('canvas'));
+    } catch (e) {}
+  }
+}
+function updateMergePagesInfo() {
+  setTimeout(updateSummaries, 0);
+  var s = 0; for (var i = 0; i < mergePages.length; i++) if (mergePages[i].selected) s++;
+  document.getElementById('qhMergePages').textContent = mergePages.length ? s + L(' من ') + mergePages.length + L(' صفحة') : '';
+  document.getElementById('btnMerge').disabled = !mergeFiles.length || (mergePages.length > 0 && s === 0);
+}
+async function buildMergedFromPages() {
+  var out = await PDFDocument.create(), docs = {};
+  for (var i = 0; i < mergePages.length; i++) {
+    var p = mergePages[i]; if (!p.selected) continue;
+    if (!docs[p.f.uid]) docs[p.f.uid] = await PDFDocument.load(await p.f.file.arrayBuffer());
+    var cp = (await out.copyPages(docs[p.f.uid], [p.index]))[0];
+    applyPdfEdit(cp, p.edit);
+    out.addPage(cp);
+  }
+  return out;
+}
+
+/* ---------- document enhancement ---------- */
+function enhanceCanvas(cv, mode) {
+  if (!mode || mode === 'none') return cv;
+  var w = cv.width, h = cv.height, ctx = cv.getContext('2d');
+  var sw = Math.max(8, Math.round(w / 24)), sh = Math.max(8, Math.round(h / 24));
+  var sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;
+  var sctx = sm.getContext('2d'); sctx.imageSmoothingEnabled = true; sctx.imageSmoothingQuality = 'high';
+  sctx.drawImage(cv, 0, 0, sw, sh);
+  var sd = sctx.getImageData(0, 0, sw, sh).data, bgL = new Float32Array(sw * sh), bg = new Float32Array(sw * sh), x, y, i;
+  for (i = 0; i < sw * sh; i++) bgL[i] = 0.299 * sd[i * 4] + 0.587 * sd[i * 4 + 1] + 0.114 * sd[i * 4 + 2];
+  for (y = 0; y < sh; y++) for (x = 0; x < sw; x++) {           // dilate: paper is the brightest nearby
+    var m = 0;
+    for (var yy = Math.max(0, y - 1); yy <= Math.min(sh - 1, y + 1); yy++)
+      for (var xx = Math.max(0, x - 1); xx <= Math.min(sw - 1, x + 1); xx++) m = Math.max(m, bgL[yy * sw + xx]);
+    bg[y * sw + x] = Math.max(m, 40);
+  }
+  var img = ctx.getImageData(0, 0, w, h), d = img.data, fx = (sw - 1) / Math.max(1, w - 1), fy = (sh - 1) / Math.max(1, h - 1);
+  for (y = 0; y < h; y++) {
+    var gy = y * fy, y0 = Math.floor(gy), y1 = Math.min(sh - 1, y0 + 1), ty = gy - y0;
+    for (x = 0; x < w; x++) {
+      var gx = x * fx, x0 = Math.floor(gx), x1 = Math.min(sw - 1, x0 + 1), tx = gx - x0;
+      var B = (bg[y0 * sw + x0] * (1 - tx) + bg[y0 * sw + x1] * tx) * (1 - ty) + (bg[y1 * sw + x0] * (1 - tx) + bg[y1 * sw + x1] * tx) * ty;
+      var p = (y * w + x) * 4, r = d[p], g = d[p + 1], b = d[p + 2];
+      if (mode === 'bw') {
+        var v = (0.299 * r + 0.587 * g + 0.114 * b) / B;
+        var o = v > 0.8 ? 255 : v < 0.55 ? 0 : Math.round((v - 0.55) / 0.25 * 255);
+        d[p] = d[p + 1] = d[p + 2] = o;
+      } else {
+        var k = 255 / B;
+        d[p] = lev(r * k); d[p + 1] = lev(g * k); d[p + 2] = lev(b * k);
+      }
+    }
+  }
+  function lev(c) { c = (c - 30) * 255 / 205; return c < 0 ? 0 : c > 255 ? 255 : c; }
+  ctx.putImageData(img, 0, 0);
+  return cv;
+}
+
+/* ---------- paste ---------- */
+var PDF_TOOLS = { merge: 1, split: 1, unlock: 1, pdf2img: 1, compress: 1 };
+var pasteCount = 0;
+function namePasted(blob, type) {
+  var ext = type === 'application/pdf' ? 'pdf' : (type.split('/')[1] || 'png').replace('jpeg', 'jpg');
+  return new File([blob], 'pasted-' + (++pasteCount) + '.' + ext, { type: type });
+}
+function routePasted(files) {
+  if (!files.length) { showToast(L('ما لقيت صورة أو ملف في الحافظة'), 'warning'); return; }
+  var pdf = files.filter(function(f) { return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); });
+  var imgs = files.filter(function(f) { return f.type.indexOf('image/') === 0; });
+  if (PDF_TOOLS[currentSection] && !pdf.length) { showToast(L('هذي الأداة تقبل ملفات PDF فقط'), 'warning'); return; }
+  if (!PDF_TOOLS[currentSection] && !imgs.length) { showToast(L('هذي الأداة تقبل الصور فقط'), 'warning'); return; }
+  handleDroppedFiles(files);
+  var n = PDF_TOOLS[currentSection] ? pdf.length : imgs.length;
+  showToast(L('تم لصق ') + plural(n, L('ملف واحد'), L('ملفات'), L('ملف')), 'success');
+}
+async function pasteFromClipboard() {
+  if (!navigator.clipboard || !navigator.clipboard.read) { showToast(L('المتصفح ما يسمح بالقراءة من الحافظة — استخدم Ctrl+V'), 'warning'); return; }
+  try {
+    var items = await navigator.clipboard.read(), files = [];
+    for (var i = 0; i < items.length; i++) {
+      var types = items[i].types, pick = null;
+      for (var t = 0; t < types.length; t++) if (types[t] === 'application/pdf') pick = types[t];
+      if (!pick) for (var t2 = 0; t2 < types.length; t2++) if (types[t2].indexOf('image/') === 0) { pick = types[t2]; break; }
+      if (pick) files.push(namePasted(await items[i].getType(pick), pick));
+    }
+    routePasted(files);
+  } catch (e) {
+    if (e && e.name === 'NotAllowedError') showToast(L('لازم تسمح باللصق — اضغط "لصق" لما تطلع لك'), 'warning');
+    else showToast(L('ما لقيت صورة أو ملف في الحافظة'), 'warning');
+  }
+}
+function setupPaste() {
+  var btns = document.querySelectorAll('[data-paste]');
+  for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(e) { e.preventDefault(); pasteFromClipboard(); });
+  document.addEventListener('paste', function(e) {
+    if (ED) return;
+    var t = e.target;
+    if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'file'))) return;
+    var cd = e.clipboardData; if (!cd) return;
+    var files = [];
+    for (var i = 0; i < cd.items.length; i++) {
+      if (cd.items[i].kind !== 'file') continue;
+      var f = cd.items[i].getAsFile(); if (!f) continue;
+      files.push(f.name && f.name !== 'image.png' ? f : namePasted(f, f.type || 'image/png'));
+    }
+    if (!files.length) return;
+    e.preventDefault();
+    routePasted(files);
+  });
+}
+function setupSorting() {
+  makeSortable(document.getElementById('listMerge'), '.fi', function(o) { mergeFiles = o.map(function(i) { return mergeFiles[i]; }); renderMergeList(); });
+  makeSortable(document.getElementById('listImg2Pdf'), '.fi', function(o) { img2pdfFiles = o.map(function(i) { return img2pdfFiles[i]; }); renderImg2PdfList(); });
+  makeSortable(document.getElementById('miGrid'), '.mi-item', function(o) { mergeImgFiles = o.map(function(i) { return mergeImgFiles[i]; }); renderMergeImgGrid(); });
+  makeSortable(document.getElementById('pagesSplit'), '.pc', function(o) { splitPages = o.map(function(i) { return splitPages[i]; }); renumberCards(document.getElementById('pagesSplit')); });
+  var pm = document.getElementById('pagesMerge');
+  makeSortable(pm, '.pc', function(o) { mergePages = o.map(function(i) { return mergePages[i]; }); renumberCards(pm); });
+  pm.addEventListener('click', function(e) {
+    if (e.target.closest('.pt')) return;
+    var card = e.target.closest('.pc'); if (!card) return;
+    var p = mergePages[parseInt(card.getAttribute('data-index'))]; if (!p) return;
+    p.selected = !p.selected; card.classList.toggle('selected', p.selected); updateMergePagesInfo();
+  });
+}
+document.addEventListener('DOMContentLoaded', function() { setupPaste(); setupSorting(); });
 
 function setupNavigation() {
   var buttons = document.querySelectorAll('.nb');
@@ -968,7 +1230,7 @@ function addMergeFile(file) {
 }
 
 function rowHTML(i, f, lead, meta, tools) {
-  return '<div class="fi" draggable="true" data-index="' + i + L('"><span class="draghandle" title="اسحب للترتيب">') + ic('grip') + '</span><span class="ord num">' + (i + 1) + '</span>' + lead +
+  return '<div class="fi" data-index="' + i + L('"><span class="draghandle" title="اسحب للترتيب">') + ic('grip') + '</span><span class="ord num">' + (i + 1) + '</span>' + lead +
     '<div class="dt"><bdi class="nm">' + esc(f.name) + '</bdi><span class="mt num">' + meta + '</span></div>' + (tools || '') + '<button class="rm" data-index="' + i + L('" title="إزالة">') + ic('x') + '</button></div>';
 }
 var STACK = '<span class="stack"><i></i><i></i><i></i><b></b><i></i></span>';
@@ -976,6 +1238,7 @@ function pagesLabel(n) { if (LANG === 'en') return n == null ? 'Counting...' : (
 function sizeLabel(b) { return '<span dir="ltr">' + formatSize(b) + '</span>'; }
 
 function renderMergeList() {
+  setTimeout(rebuildMergePages, 0);
   var list = document.getElementById('listMerge');
   var btnM = document.getElementById('btnMerge');
   var btnC = document.getElementById('clearMerge');
@@ -1010,8 +1273,8 @@ async function mergePdf() {
   if (!mergeFiles.length) return;
   showLoading(L('جارٍ دمج الملفات...'));
   try {
-    var merged = await PDFDocument.create();
-    for (var i = 0; i < mergeFiles.length; i++) {
+    var merged = mergePages.length ? await buildMergedFromPages() : await PDFDocument.create();
+    for (var i = 0; !mergePages.length && i < mergeFiles.length; i++) {
       var bytes = await mergeFiles[i].file.arrayBuffer();
       var pdf = await PDFDocument.load(bytes);
       var pages = await merged.copyPages(pdf, pdf.getPageIndices());
@@ -1442,6 +1705,7 @@ function renderMergeImgGrid() {
     (function(idx) {
       var item = document.createElement('div');
       item.className = 'mi-item';
+      item.setAttribute('data-index', idx);
       var img = document.createElement('img');
       img.src = mergeImgFiles[idx].thumb || URL.createObjectURL(mergeImgFiles[idx].file);
       item.appendChild(img);
@@ -1639,6 +1903,7 @@ function updateSummaries() {
   var n, p, sz, i;
   n = mergeFiles.length; p = 0; sz = 0; var known = true;
   for (i = 0; i < n; i++) { sz += mergeFiles[i].size; if (typeof mergeFiles[i].pages === 'number') p += mergeFiles[i].pages; else known = false; }
+  if (mergePages.length) { p = 0; for (i = 0; i < mergePages.length; i++) if (mergePages[i].selected) p++; }
   setSum('Merge', n ? [[L('الملفات'), n], [L('الصفحات'), known ? p : '…'], [L('الحجم الإجمالي'), sizeLabel(sz)]] : null, L('ملف PDF واحد'), n ? plural(n, L('ملف واحد'), L('ملفات'), L('ملف')) + (known ? ' · ' + pagesLabel(p) : '') : L('ما أضفت ملفات بعد'));
   document.getElementById('qhMerge').textContent = n ? plural(n, L('ملف واحد'), L('ملفات'), L('ملف')) + (known ? ' · ' + pagesLabel(p) : '') : '';
   document.getElementById('emptyMerge').classList.toggle('hidden', n > 0);
