@@ -1,5 +1,5 @@
 // PDF Toolbox service worker — lets the app install on phones and open offline
-var CACHE = 'pdf-toolbox-v9';
+var CACHE = 'pdf-toolbox-v10';
 var SHELL = [
   './PDF-Toolbox.html',
   './manifest.json',
