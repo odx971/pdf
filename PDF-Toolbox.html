@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>PDF Toolbox — أدوات PDF</title>
 <meta name="description" content="دمج وتقسيم وفك حماية وضغط وتحويل ملفات PDF والصور — مباشرة في المتصفح بدون رفع ملفاتك.">
 <meta name="theme-color" content="#141F35">
@@ -348,6 +348,12 @@ bdi{unicode-bidi:isolate}
 #pagesMerge .pc .pn{font-size:11px}
 .pastebox{margin-top:10px;min-height:64px;border:1.5px dashed var(--stamp);border-radius:var(--r);background:var(--stampTint);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14.5px;font-weight:600;color:var(--stamp);outline:none;-webkit-user-select:text;user-select:text;caret-color:transparent}
 .pastebox img{max-height:40px}
+
+/* ---------- no zoom on phones ---------- */
+html{touch-action:manipulation}
+@media (max-width:899px){
+  input,select,textarea,.pwinput,.selinput,.namein .pwinput{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1096,6 +1102,10 @@ function setupSorting() {
     p.selected = !p.selected; card.classList.toggle('selected', p.selected); updateMergePagesInfo();
   });
 }
+/* no zoom on phones: pinch (iOS gesture events + two-finger moves) and double-tap */
+document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
+document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
+document.addEventListener('touchmove', function(e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 document.addEventListener('DOMContentLoaded', function() {
   setupPaste(); setupSorting();
   var boxes = document.querySelectorAll('[data-pastebox]');
