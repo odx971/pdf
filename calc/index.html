@@ -144,8 +144,9 @@ const r10=n=>Math.round(n*1e10)/1e10;
 /* past 15 digits a phone can't hold the exact value, so big results are shown short (like 1.2345e20) */
 const BIG=1e15;
 const sci=n=>{const[m,e]=n.toExponential(8).split('e');return m.replace(/\.?0+$/,'')+'e'+e.replace('+','')};
-const fmt=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?sci(n):r10(n).toLocaleString('en-US',{maximumFractionDigits:10});
-const money=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?sci(n):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const OVER='تجاوز الحد';
+const fmt=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?OVER:r10(n).toLocaleString('en-US',{maximumFractionDigits:10});
+const money=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?OVER:n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const store=n=>Math.abs(n)>=BIG?n.toExponential(8):String(n);
 const norm=t=>String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
 const rate=()=>parseFloat(norm($('rate').value))||0;
@@ -187,12 +188,14 @@ const push=x=>{s.hist.push(x);s.hist=s.hist.slice(-50)};
 
 function press(k){
   const last=s.expr.slice(-1);
+  s.err=false;
   if(k!=='=')s.tag='';
   if(k==='C'){s.expr='';s.fresh=false;s.last=null}
   else if(k==='⌫'){if(/e/.test(s.expr))s.expr='';else s.expr=s.expr.slice(0,-1);s.fresh=false}
   else if(k==='='){
     if(!s.expr)return render();
     const r=current();
+    if(Math.abs(r)>=BIG){s.expr='';s.fresh=true;s.err=true;s.tag='';return render()}
     if(/[+−×÷%]/.test(s.expr.replace(/^−/,''))&&!s.fresh){const it={k:'c',e:s.expr,r};push(it);s.last=it;s.tag=pretty(s.expr)+' ='}
     s.expr=isFinite(r)?store(r10(r)):'';s.fresh=true;
   }
@@ -222,7 +225,8 @@ function vat(ext){
   /* finish a pending calculation first, so the details keep the operation */
   if(!s.fresh&&/[+−×÷%]/.test(s.expr.replace(/^−/,''))){press('=')}
   const a=current(),r=rate();
-  if(!isFinite(a))return;
+  if(!isFinite(a)||!s.expr)return;
+  if(Math.abs(ext?a:a*(1+r/100))>=BIG){s.expr='';s.fresh=true;s.err=true;s.tag='';return render()}
   const src=s.last&&s.last.k==='c'&&Math.abs(s.last.r-a)<1e-9?s.last.e:(s.last&&s.last.k==='t'&&Math.abs((s.last.m==='+'?s.last.total:s.last.net)-a)<1e-9?s.last.e:'');
   let it;
   if(ext){const net=a/(1+r/100);it={k:'t',m:'-',e:src,base:a,rate:r,tax:a-net,net,total:a};s.expr=store(Math.round(net*100)/100)}
@@ -252,7 +256,7 @@ function size(){
 function render(){
   $('expr').textContent=s.fresh?s.tag:pretty(s.expr);
   const v=current();
-  $('out').textContent=s.expr?(s.fresh&&s.last&&s.last.k==='t'?money(v):fmt(v)):'0';
+  $('out').textContent=s.err?OVER:s.expr?(s.fresh&&s.last&&s.last.k==='t'?money(v):fmt(v)):'0';
   s.rate=$('rate').value;
   try{localStorage.setItem('calc-tax-rate',s.rate)}catch(e){}
   fit();
