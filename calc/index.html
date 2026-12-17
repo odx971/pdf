@@ -141,15 +141,19 @@ $('keys').innerHTML=KEYS.map(([k,c])=>`<button type="button" data-k="${k}" class
 let s={expr:'',hist:[],fresh:false,rate:'5',last:null,tag:''};
 const OPS='+−×÷';
 const r10=n=>Math.round(n*1e10)/1e10;
-const fmt=n=>isFinite(n)?r10(n).toLocaleString('en-US',{maximumFractionDigits:10}):'خطأ';
-const money=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* past 15 digits a phone can't hold the exact value, so big results are shown short (like 1.2345e20) */
+const BIG=1e15;
+const sci=n=>{const[m,e]=n.toExponential(8).split('e');return m.replace(/\.?0+$/,'')+'e'+e.replace('+','')};
+const fmt=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?sci(n):r10(n).toLocaleString('en-US',{maximumFractionDigits:10});
+const money=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?sci(n):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store=n=>Math.abs(n)>=BIG?n.toExponential(8):String(n);
 const norm=t=>String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
 const rate=()=>parseFloat(norm($('rate').value))||0;
-const pretty=e=>e.replace(/(\d+\.?\d*)/g,m=>{const[a,b]=m.split('.');return Number(a).toLocaleString('en-US')+(b!==undefined?'.'+b:'')}).replace(/([+−×÷])/g,' $1 ');
+const pretty=e=>e.replace(/(\d*\.?\d+(?:e[+-]?\d+)?|\d+\.)/g,m=>{if(/e/.test(m))return sci(parseFloat(m));const[a,b]=m.split('.');return Number(a||0).toLocaleString('en-US')+(b!==undefined?'.'+b:'')}).replace(/([+−×÷])/g,' $1 ');
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function evaluate(e){
-  const t=e.match(/(\d*\.?\d+%?|\d+\.%?|[+−×÷])/g)||[];
+  const t=e.match(/(\d*\.?\d+(?:e[+-]?\d+)?%?|\d+\.%?|[+−×÷])/g)||[];
   const vals=[],ops=[];
   let neg=false;
   for(let i=0;i<t.length;i++){
@@ -185,12 +189,12 @@ function press(k){
   const last=s.expr.slice(-1);
   if(k!=='=')s.tag='';
   if(k==='C'){s.expr='';s.fresh=false;s.last=null}
-  else if(k==='⌫'){s.expr=s.expr.slice(0,-1);s.fresh=false}
+  else if(k==='⌫'){if(/e/.test(s.expr))s.expr='';else s.expr=s.expr.slice(0,-1);s.fresh=false}
   else if(k==='='){
     if(!s.expr)return render();
     const r=current();
     if(/[+−×÷%]/.test(s.expr.replace(/^−/,''))&&!s.fresh){const it={k:'c',e:s.expr,r};push(it);s.last=it;s.tag=pretty(s.expr)+' ='}
-    s.expr=isFinite(r)?String(r10(r)):'';s.fresh=true;
+    s.expr=isFinite(r)?store(r10(r)):'';s.fresh=true;
   }
   else if(OPS.includes(k)){
     if(!s.expr&&k!=='−')s.expr='0';
@@ -205,7 +209,9 @@ function press(k){
   else{
     if(s.fresh){s.expr='';s.fresh=false;s.last=null}
     if(last==='%')s.expr+='×';
-    if(k==='.'){const seg=s.expr.split(/[+−×÷]/).pop();if(seg.includes('.'))return;if(!seg)s.expr+='0'}
+    const seg=s.expr.split(/[+−×÷]/).pop();
+    if(k==='.'){if(seg.includes('.'))return;if(!seg)s.expr+='0'}
+    else if(seg.replace(/\D/g,'').length>=15)return; /* 15 digits per number, the most a phone counts exactly */
     s.expr+=k;
   }
   render();
@@ -219,8 +225,8 @@ function vat(ext){
   if(!isFinite(a))return;
   const src=s.last&&s.last.k==='c'&&Math.abs(s.last.r-a)<1e-9?s.last.e:(s.last&&s.last.k==='t'&&Math.abs((s.last.m==='+'?s.last.total:s.last.net)-a)<1e-9?s.last.e:'');
   let it;
-  if(ext){const net=a/(1+r/100);it={k:'t',m:'-',e:src,base:a,rate:r,tax:a-net,net,total:a};s.expr=String(Math.round(net*100)/100)}
-  else{const tax=a*r/100;it={k:'t',m:'+',e:src,base:a,rate:r,tax,net:a,total:a+tax};s.expr=String(Math.round((a+tax)*100)/100)}
+  if(ext){const net=a/(1+r/100);it={k:'t',m:'-',e:src,base:a,rate:r,tax:a-net,net,total:a};s.expr=store(Math.round(net*100)/100)}
+  else{const tax=a*r/100;it={k:'t',m:'+',e:src,base:a,rate:r,tax,net:a,total:a+tax};s.expr=store(Math.round((a+tax)*100)/100)}
   push(it);s.last=it;s.fresh=true;
   s.tag=fmt(a)+(ext?'  TAX−':'  TAX+');
   render();
@@ -231,7 +237,7 @@ function fit(){
   const o=$('out'),l=$('lcd'),w=l.clientWidth-12;
   /* never taller than the display area, so the line above it is not cut */
   let f=Math.max(40,Math.min(BASE,Math.floor((l.clientHeight-40)/1.08)));o.style.fontSize=f+'px';
-  while(o.scrollWidth>w&&f>22){f-=2;o.style.fontSize=f+'px'}
+  while(o.scrollWidth>w&&f>30){f-=2;o.style.fontSize=f+'px'}
 }
 /* iPhone home-screen apps report a height shorter than the screen by the status bar; use the full screen there */
 const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
