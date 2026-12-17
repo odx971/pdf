@@ -228,12 +228,16 @@ function vat(ext){
 
 let BASE=80;
 function fit(){
-  const o=$('out'),w=$('lcd').clientWidth-12;
-  let f=BASE;o.style.fontSize=f+'px';
+  const o=$('out'),l=$('lcd'),w=l.clientWidth-12;
+  /* never taller than the display area, so the line above it is not cut */
+  let f=Math.max(40,Math.min(BASE,Math.floor((l.clientHeight-40)/1.08)));o.style.fontSize=f+'px';
   while(o.scrollWidth>w&&f>22){f-=2;o.style.fontSize=f+'px'}
 }
+/* iPhone home-screen apps report a height shorter than the screen by the status bar; use the full screen there */
+const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 function size(){
-  const W=Math.min(innerWidth,440),H=innerHeight;
+  const W=Math.min(innerWidth,440),H=standalone?Math.max(innerHeight,screen.height):innerHeight;
+  if(standalone){document.querySelector('.app').style.height=H+'px';document.querySelector('.app').style.bottom='auto';$('full').style.height=H+'px';$('full').style.bottom='auto'}
   const k=Math.floor(Math.max(56,Math.min(84,(W-32-36)/4,(H-330)/5)));
   document.documentElement.style.setProperty('--k',k+'px');
   BASE=k>=74?84:68;fit();
