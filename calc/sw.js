@@ -1,5 +1,5 @@
 // Tax calculator service worker: opens offline after the first visit
-const C = 'tax-calc-v7';
+const C = 'tax-calc-v8';
 const FILES = ['./', 'index.html', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 // Only clears this calculator's own old caches, never the PDF Toolbox ones

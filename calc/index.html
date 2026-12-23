@@ -47,8 +47,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <style>
 .pad{width:calc(var(--k,78px) * 4 + 36px);max-width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.tax{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr}
+.tax{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;direction:ltr}
 .tax button{height:52px;border-radius:999px;background:var(--card);color:var(--org);font-size:20px;font-weight:600;transition:filter .15s}
+.tax .mem{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0 12px}
+.tax .mem small{display:none;max-width:100%;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.tax .mem.on{background:var(--org);color:#000}
+.tax .mem.on small{display:block}
 .keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;direction:ltr}
 .keys button{width:var(--k,78px);height:var(--k,78px);border-radius:50%;background:var(--key);color:#fff;font-size:calc(var(--k,78px) * .45);font-weight:400;display:flex;align-items:center;justify-content:center;transition:filter .15s}
 .keys .op,.keys .eq{background:var(--org);font-size:calc(var(--k,78px) * .5)}
@@ -61,6 +65,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="tax">
       <button id="extVat" type="button">TAX−</button>
       <button id="addVat" type="button">TAX+</button>
+      <button id="mem" class="mem" type="button" aria-label="الذاكرة">M<small id="memv"></small></button>
     </div>
     <div class="keys" id="keys"></div>
   </div>
@@ -118,6 +123,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .presets{display:flex;gap:8px;direction:ltr}
 .presets button{height:40px;padding:0 16px;border-radius:999px;background:#3a3a3c;font-size:16px}
 .presets button.on{background:var(--org)}
+.mo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:8px 16px;border-radius:14px;background:var(--card2);font-size:17px;text-align:start}
+.mo:active{background:#3a3a3c}
+.mo .num{font-size:20px;color:var(--org);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo.plain{justify-content:center}
+.mo.del{color:#ff453a}
 .done{height:50px;border-radius:14px;background:var(--org);font-size:17px;font-weight:600}
 </style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stt">
@@ -126,6 +136,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <label class="row" for="rate">نسبة الضريبة <span><input id="rate" inputmode="decimal" value="5"> ٪</span></label>
     <div class="presets"><button type="button" data-r="5">5%</button><button type="button" data-r="10">10%</button><button type="button" data-r="15">15%</button><button type="button" data-r="0">0%</button></div>
     <button class="done" id="done" type="button">تم</button>
+  </div>
+</div>
+
+<div class="sheet" id="msheet" role="dialog" aria-modal="true" aria-labelledby="mtt">
+  <div class="panel">
+    <h2 id="mtt">الذاكرة</h2>
+    <div class="row"><span>المحفوظ</span><b class="num" id="mSaved"></b></div>
+    <div class="row"><span>الحالي</span><b class="num" id="mCur"></b></div>
+    <button class="mo" type="button" data-m="cm"><span>الحالي ناقص المحفوظ</span><b class="num" id="mCM"></b></button>
+    <button class="mo" type="button" data-m="mc"><span>المحفوظ ناقص الحالي</span><b class="num" id="mMC"></b></button>
+    <button class="mo" type="button" data-m="add"><span>جمع الاثنين</span><b class="num" id="mAdd"></b></button>
+    <button class="mo plain" type="button" data-m="save">احفظ الحالي بدل المحفوظ</button>
+    <button class="mo plain del" type="button" data-m="clear">مسح الذاكرة</button>
   </div>
 </div>
 
@@ -138,7 +161,7 @@ const NAMES={'C':'مسح الكل','⌫':'حذف رقم','%':'نسبة مئوي�
 $('keys').innerHTML=KEYS.map(([k,c])=>`<button type="button" data-k="${k}" class="${c||''}" aria-label="${NAMES[k]||k}">${k==='⌫'?BK:k}</button>`).join('');
 
 /* hist entries: {k:'c',e,r} plain calculation, {k:'t',m:'+'|'-',e,base,rate,tax,net,total} tax step */
-let s={expr:'',hist:[],fresh:false,rate:'5',last:null,tag:''};
+let s={expr:'',hist:[],fresh:false,rate:'5',last:null,tag:'',mem:null,ins:null};
 const OPS='+−×÷';
 const r10=n=>Math.round(n*1e10)/1e10;
 /* past 15 digits a phone can't hold the exact value, so big results are shown short (like 1.2345e20) */
@@ -147,7 +170,8 @@ const sci=n=>{const[m,e]=n.toExponential(8).split('e');return m.replace(/\.?0+$/
 const OVER='تجاوز الحد';
 const fmt=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?OVER:r10(n).toLocaleString('en-US',{maximumFractionDigits:10});
 const money=n=>!isFinite(n)?'خطأ':Math.abs(n)>=BIG?OVER:n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const store=n=>Math.abs(n)>=BIG?n.toExponential(8):String(n);
+/* the evaluator reads the typographic minus, so a negative result has to start with it */
+const store=n=>(Math.abs(n)>=BIG?n.toExponential(8):String(n)).replace(/^-/,'−');
 const norm=t=>String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.');
 const rate=()=>parseFloat(norm($('rate').value))||0;
 const pretty=e=>e.replace(/(\d*\.?\d+(?:e[+-]?\d+)?|\d+\.)/g,m=>{if(/e/.test(m))return sci(parseFloat(m));const[a,b]=m.split('.');return Number(a||0).toLocaleString('en-US')+(b!==undefined?'.'+b:'')}).replace(/([+−×÷])/g,' $1 ');
@@ -190,6 +214,10 @@ function press(k){
   const last=s.expr.slice(-1);
   s.err=false;
   if(k!=='=')s.tag='';
+  /* a value recalled from memory is one piece: a digit replaces it, backspace removes it */
+  const ins=s.ins;s.ins=null;
+  if(ins!==null&&k==='⌫'){s.expr=ins;return render()}
+  if(ins!==null&&/^[0-9.]$/.test(k)){s.expr=ins;s.fresh=false}
   if(k==='C'){s.expr='';s.fresh=false;s.last=null}
   else if(k==='⌫'){if(/e/.test(s.expr))s.expr='';else s.expr=s.expr.slice(0,-1);s.fresh=false}
   else if(k==='='){
@@ -222,6 +250,7 @@ function press(k){
 
 function vat(ext){
   if(!s.expr)return;
+  s.ins=null;
   /* finish a pending calculation first, so the details keep the operation */
   if(!s.fresh&&/[+−×÷%]/.test(s.expr.replace(/^−/,''))){press('=')}
   const a=current(),r=rate();
@@ -234,6 +263,36 @@ function vat(ext){
   push(it);s.last=it;s.fresh=true;
   s.tag=fmt(a)+(ext?'  TAX−':'  TAX+');
   render();
+}
+
+/* memory key: saves when empty, recalls after an operator or on a blank screen, otherwise offers both subtractions */
+function setMem(v){
+  s.mem=v;
+  try{v===null?localStorage.removeItem('calc-mem'):localStorage.setItem('calc-mem',String(v))}catch(e){}
+}
+function saveMem(){setMem(r10(current()));s.fresh=true;s.ins=null;s.tag='انحفظ في M';render()}
+function memKey(){
+  const blank=!s.expr,afterOp=OPS.includes(s.expr.slice(-1))&&!blank;
+  if(s.mem!==null&&(blank||afterOp)){
+    s.ins=s.expr;s.expr+=store(s.mem);s.fresh=false;s.err=false;s.tag='';return render();
+  }
+  if(blank){s.fresh=true;s.err=false;s.tag='اكتب رقم أول';return render()}
+  if(afterOp){s.expr=s.expr.slice(0,-1);if(!s.expr)return render()}
+  if(!s.fresh)press('=');
+  if(!s.expr)return;
+  if(s.mem===null)return saveMem();
+  const c=current(),m=s.mem;
+  $('mSaved').textContent=fmt(m);$('mCur').textContent=fmt(c);
+  $('mCM').textContent=fmt(c-m);$('mMC').textContent=fmt(m-c);$('mAdd').textContent=fmt(c+m);
+  $('msheet').classList.add('open');
+}
+function memDo(a){
+  $('msheet').classList.remove('open');
+  if(a==='save')return saveMem();
+  if(a==='clear'){setMem(null);return render()}
+  const c=s.expr,m=store(s.mem);
+  s.expr=a==='cm'?c+'−'+m:a==='mc'?m+'−'+c:c+'+'+m;
+  s.fresh=false;s.ins=null;press('=');
 }
 
 let BASE=80;
@@ -257,6 +316,9 @@ function render(){
   $('expr').textContent=s.fresh?s.tag:pretty(s.expr);
   const v=current();
   $('out').textContent=s.err?OVER:s.expr?(s.fresh&&s.last&&s.last.k==='t'?money(v):fmt(v)):'0';
+  $('mem').classList.toggle('on',s.mem!==null);
+  $('memv').textContent=s.mem===null?'':fmt(s.mem);
+  $('mem').setAttribute('aria-label',s.mem===null?'حفظ في الذاكرة':'الذاكرة، المحفوظ '+fmt(s.mem));
   s.rate=$('rate').value;
   try{localStorage.setItem('calc-tax-rate',s.rate)}catch(e){}
   fit();
@@ -316,8 +378,14 @@ $('rate').addEventListener('input',()=>{render();marks()});
 $('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
 $('addVat').addEventListener('click',()=>vat(false));
 $('extVat').addEventListener('click',()=>vat(true));
+$('mem').addEventListener('click',memKey);
+$('msheet').addEventListener('click',e=>{
+  const b=e.target.closest('[data-m]');
+  if(b)memDo(b.dataset.m);else if(e.target===$('msheet'))$('msheet').classList.remove('open');
+});
 for(const ev of['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 addEventListener('keydown',e=>{
+  if($('msheet').classList.contains('open')){if(e.key==='Escape')$('msheet').classList.remove('open');return}
   if(sheet.classList.contains('open')||$('full').classList.contains('open')){if(e.key==='Escape'){sheet.classList.remove('open');$('full').classList.remove('open')}return}
   const m={'*':'×','x':'×','/':'÷','-':'−','+':'+','Enter':'=','=':'=','Backspace':'⌫','Escape':'C','Delete':'C','%':'%','.':'.',',':'.'};
   const k=/^[0-9]$/.test(e.key)?e.key:m[e.key];
@@ -327,6 +395,7 @@ addEventListener('keydown',e=>{
 function start(d){
   try{const r=localStorage.getItem('calc-tax-rate');if(r)$('rate').value=r}catch(e){}
   if(d&&typeof d.expr==='string'){s=Object.assign(s,d);s.hist=(s.hist||[]).filter(x=>x&&typeof x==='object');$('rate').value=s.rate||'5'}
+  try{const m=localStorage.getItem('calc-mem');if(m!==null&&isFinite(parseFloat(m)))s.mem=parseFloat(m)}catch(e){}
   size();render();
 }
 addEventListener('orientationchange',()=>setTimeout(size,300));
